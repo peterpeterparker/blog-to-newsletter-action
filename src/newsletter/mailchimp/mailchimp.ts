@@ -1,4 +1,4 @@
-import { NewsletterProvider } from "../_newsletter.ts";
+import { NewsletterProvider } from "../newsletter.ts";
 import type { Result } from "../../common/types.ts";
 import { assertNotEmptyString, sanitizeEmptyString } from "../../common/asserts.ts";
 import type { CampaignId, NewsletterPayload } from "../../common/newsletter.ts";
