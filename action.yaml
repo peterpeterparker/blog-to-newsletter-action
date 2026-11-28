@@ -21,18 +21,30 @@ inputs:
     default: "developer"
   github_token:
     description: "Optional GitHub token used to fetch commit information from the GitHub API"
+  newsletter_provider:
+    description: "Newsletter provider used to create the draft: mailchimp or listmonk"
+    default: "mailchimp"
   mailchimp_api_key:
-    description: "Mailchimp API key"
-    required: true
+    description: "Mailchimp API key. Required when newsletter_provider is mailchimp."
   mailchimp_list_id:
-    description: "Mailchimp audience/list ID"
-    required: true
+    description: "Mailchimp audience/list ID. Required when newsletter_provider is mailchimp."
   mailchimp_from_name:
     description: "Sender name for the newsletter. Defaults to blog_author if not set."
   mailchimp_reply_to:
-    description: "Reply-to email address for the newsletter"
-    required: true
+    description: "Reply-to email address for the newsletter. Required when newsletter_provider is mailchimp."
   mailchimp_test_emails:
+    description: "Comma-separated list of email addresses to send a test email to. If set, a 'Send Test Email' button will be added to the approval message."
+  listmonk_url:
+    description: "Base URL of your listmonk instance (e.g. https://listmonk.example.com). Required when newsletter_provider is listmonk."
+  listmonk_api_user:
+    description: "listmonk API user name (Admin -> Users). Required when newsletter_provider is listmonk."
+  listmonk_api_token:
+    description: "Token of the listmonk API user. Required when newsletter_provider is listmonk."
+  listmonk_list_id:
+    description: "listmonk list ID. Required when newsletter_provider is listmonk."
+  listmonk_reply_to:
+    description: "Reply-to email address for the newsletter. Required when newsletter_provider is listmonk."
+  listmonk_test_emails:
     description: "Comma-separated list of email addresses to send a test email to. If set, a 'Send Test Email' button will be added to the approval message."
   anthropic_api_key:
     description: "Anthropic API key"
@@ -62,11 +74,18 @@ runs:
     BLOG_AUTHOR: ${{ inputs.blog_author }}
     BLOG_AUDIENCE: ${{ inputs.blog_audience }}
     GITHUB_TOKEN: ${{ inputs.github_token }}
+    NEWSLETTER_PROVIDER: ${{ inputs.newsletter_provider }}
     MAILCHIMP_API_KEY: ${{ inputs.mailchimp_api_key }}
     MAILCHIMP_LIST_ID: ${{ inputs.mailchimp_list_id }}
     MAILCHIMP_FROM_NAME: ${{ inputs.mailchimp_from_name }}
     MAILCHIMP_REPLY_TO: ${{ inputs.mailchimp_reply_to }}
     MAILCHIMP_TEST_EMAILS: ${{ inputs.mailchimp_test_emails }}
+    LISTMONK_URL: ${{ inputs.listmonk_url }}
+    LISTMONK_API_USER: ${{ inputs.listmonk_api_user }}
+    LISTMONK_API_TOKEN: ${{ inputs.listmonk_api_token }}
+    LISTMONK_LIST_ID: ${{ inputs.listmonk_list_id }}
+    LISTMONK_REPLY_TO: ${{ inputs.listmonk_reply_to }}
+    LISTMONK_TEST_EMAILS: ${{ inputs.listmonk_test_emails }}
     ANTHROPIC_API_KEY: ${{ inputs.anthropic_api_key }}
     ANTHROPIC_MODEL: ${{ inputs.anthropic_model }}
     ANTHROPIC_MAX_TOKENS: ${{ inputs.anthropic_max_tokens }}
