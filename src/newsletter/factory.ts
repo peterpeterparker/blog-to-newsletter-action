@@ -1,7 +1,7 @@
 import { Mailchimp } from "./mailchimp/mailchimp.ts";
 import { Listmonk } from "./listmonk/listmonk.ts";
 import { sanitizeEmptyString } from "../common/asserts.ts";
-import type { Newsletter } from "./_newsletter.ts";
+import type { Newsletter } from "./newsletter.ts";
 
 export const createNewsletterProvider = (): Newsletter => {
   const provider = sanitizeEmptyString(process.env.NEWSLETTER_PROVIDER)?.trim().toLowerCase();
