@@ -1,7 +1,7 @@
 import type { Result } from "./common/types.ts";
 import { GitHub } from "./git/github.ts";
 import { Blog } from "./blog/blog.ts";
-import { Mailchimp } from "./newsletter/mailchimp/mailchimp.ts";
+import { createNewsletterProvider } from "./newsletter/factory.ts";
 import type { CampaignId } from "./common/newsletter.ts";
 import { Claude } from "./ai/anthropic/claude.ts";
 import { Telegram } from "./bot/telegram/telegram.ts";
@@ -46,10 +46,10 @@ export const run = async (): Promise<Result<void>> => {
 
   const { result: payload } = generateNewsletterResult;
 
-  // 3. Create newsletter draft with Mailchimp
+  // 3. Create newsletter draft with the configured provider
 
   const createNewsletter = async (): Promise<Result<{ campaignId: CampaignId }>> => {
-    return await Mailchimp.create().createDraft({ payload, blog });
+    return await createNewsletterProvider().createDraft({ payload, blog });
   };
 
   const createNewsletterResult = await safeExec(createNewsletter);

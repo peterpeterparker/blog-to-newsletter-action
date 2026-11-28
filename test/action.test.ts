@@ -5,6 +5,7 @@ import { Blog } from "../src/blog/blog.ts";
 import { Claude } from "../src/ai/anthropic/claude.ts";
 import { Mailchimp } from "../src/newsletter/mailchimp/mailchimp.ts";
 import { Telegram } from "../src/bot/telegram/telegram.ts";
+import { Listmonk } from "../src/newsletter/listmonk/listmonk.ts";
 import type { Blog as BlogType } from "../src/common/blog.ts";
 
 describe("Action", () => {
@@ -44,6 +45,12 @@ describe("Action", () => {
       delete process.env.MAILCHIMP_REPLY_TO;
       delete process.env.TELEGRAM_BOT_TOKEN;
       delete process.env.TELEGRAM_CHAT_ID;
+      delete process.env.NEWSLETTER_PROVIDER;
+      delete process.env.LISTMONK_URL;
+      delete process.env.LISTMONK_API_USER;
+      delete process.env.LISTMONK_API_TOKEN;
+      delete process.env.LISTMONK_LIST_ID;
+      delete process.env.LISTMONK_REPLY_TO;
       mock.restore();
     });
 
@@ -217,6 +224,49 @@ describe("Action", () => {
       const result = await run();
 
       expect(result.status).toBe("success");
+    });
+
+    it("should create the draft with listmonk when configured", async () => {
+      process.env.NEWSLETTER_PROVIDER = "listmonk";
+      process.env.LISTMONK_URL = "https://listmonk.test";
+      process.env.LISTMONK_API_USER = "api-user";
+      process.env.LISTMONK_API_TOKEN = "api-token";
+      process.env.LISTMONK_LIST_ID = "1";
+      process.env.LISTMONK_REPLY_TO = "test@test.com";
+
+      spyOn(GitHub.prototype, "findAddedFiles").mockResolvedValueOnce({
+        status: "success",
+        result: { files: ["__fixtures__/blog/hello-world.md"] },
+      });
+
+      spyOn(Blog.prototype, "build").mockResolvedValueOnce({
+        status: "success",
+        result: mockBlog,
+      });
+
+      spyOn(Claude.prototype, "generateNewsletter").mockResolvedValueOnce({
+        status: "success",
+        result: mockPayload,
+      });
+
+      const mailchimpSpy = spyOn(Mailchimp.prototype, "createDraft");
+
+      const listmonkSpy = spyOn(Listmonk.prototype, "createDraft").mockResolvedValueOnce({
+        status: "success",
+        result: { campaignId: "42" },
+      });
+
+      const telegramSpy = spyOn(Telegram.prototype, "sendApproval").mockResolvedValueOnce({
+        status: "success",
+        result: undefined,
+      });
+
+      const result = await run();
+
+      expect(result.status).toBe("success");
+      expect(listmonkSpy).toHaveBeenCalledTimes(1);
+      expect(mailchimpSpy).not.toHaveBeenCalled();
+      expect(telegramSpy).toHaveBeenCalledWith({ payload: mockPayload, campaignId: "42" });
     });
   });
 });
