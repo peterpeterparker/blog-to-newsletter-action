@@ -86,7 +86,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: peterpeterparker/blog-to-newsletter-action@01db4d6f3e0d586101c04806522e0c24c371ed9f # v0.0.6
+      - uses: peterpeterparker/blog-to-newsletter-action@2c8918f6dbc4473c802404a79e4b5f692429913c # v0.1.0
         with:
           blog_posts_path: "src/blog"
           blog_base_url: "https://website.com"
@@ -103,7 +103,7 @@ jobs:
 To use listmonk instead of Mailchimp, set `newsletter_provider` and replace the `mailchimp_*` inputs with the `listmonk_*` ones:
 
 ```yaml
-- uses: peterpeterparker/blog-to-newsletter-action@01db4d6f3e0d586101c04806522e0c24c371ed9f # v0.0.6
+- uses: peterpeterparker/blog-to-newsletter-action@2c8918f6dbc4473c802404a79e4b5f692429913c # v0.1.0
   with:
     blog_posts_path: "src/blog"
     blog_base_url: "https://website.com"
