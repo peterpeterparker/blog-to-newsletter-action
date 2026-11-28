@@ -23,7 +23,7 @@ describe("Telegram", () => {
   afterEach(() => {
     delete process.env.TELEGRAM_BOT_TOKEN;
     delete process.env.TELEGRAM_CHAT_ID;
-    delete process.env.MAILCHIMP_TEST_EMAILS;
+    delete process.env.NEWSLETTER_TEST_EMAILS;
     mock.restore();
   });
 
@@ -47,7 +47,7 @@ describe("Telegram", () => {
     });
 
     it("should create instance with test emails", () => {
-      process.env.MAILCHIMP_TEST_EMAILS = "a@test.com,b@test.com";
+      process.env.NEWSLETTER_TEST_EMAILS = "a@test.com,b@test.com";
       expect(() => Telegram.create()).not.toThrow();
     });
   });
@@ -105,7 +105,7 @@ describe("Telegram", () => {
       expect(lastRow[1].callback_data).toBe("send:campaign123");
     });
 
-    it("should not include test email button if MAILCHIMP_TEST_EMAILS is not set", async () => {
+    it("should not include test email button if NEWSLETTER_TEST_EMAILS is not set", async () => {
       const fetchSpy = spyOn(globalThis, "fetch").mockResolvedValueOnce(
         new Response(JSON.stringify({ ok: true }), { status: 200 }),
       );
@@ -118,7 +118,7 @@ describe("Telegram", () => {
     });
 
     it("should include test email button with emails in callback data", async () => {
-      process.env.MAILCHIMP_TEST_EMAILS = "test@test.com";
+      process.env.NEWSLETTER_TEST_EMAILS = "test@test.com";
 
       const fetchSpy = spyOn(globalThis, "fetch").mockResolvedValueOnce(
         new Response(JSON.stringify({ ok: true }), { status: 200 }),
@@ -134,13 +134,13 @@ describe("Telegram", () => {
       );
     });
 
-    it("should throw if MAILCHIMP_TEST_EMAILS contains invalid emails", () => {
-      process.env.MAILCHIMP_TEST_EMAILS = "not-an-email";
+    it("should throw if NEWSLETTER_TEST_EMAILS contains invalid emails", () => {
+      process.env.NEWSLETTER_TEST_EMAILS = "not-an-email";
       expect(() => Telegram.create()).toThrow();
     });
 
-    it("should throw if MAILCHIMP_TEST_EMAILS contains more than 5 emails", () => {
-      process.env.MAILCHIMP_TEST_EMAILS =
+    it("should throw if NEWSLETTER_TEST_EMAILS contains more than 5 emails", () => {
+      process.env.NEWSLETTER_TEST_EMAILS =
         "a@test.com,b@test.com,c@test.com,d@test.com,e@test.com,f@test.com";
       expect(() => Telegram.create()).toThrow();
     });
