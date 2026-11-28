@@ -39,7 +39,7 @@ export class Telegram {
   }
 
   static create(): Telegram {
-    const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, MAILCHIMP_TEST_EMAILS } = process.env;
+    const { TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, NEWSLETTER_TEST_EMAILS } = process.env;
 
     assertNotEmptyString(TELEGRAM_BOT_TOKEN, "TELEGRAM_BOT_TOKEN");
     assertNotEmptyString(TELEGRAM_CHAT_ID, "TELEGRAM_CHAT_ID");
@@ -47,7 +47,7 @@ export class Telegram {
     return new this({
       botToken: TELEGRAM_BOT_TOKEN,
       chatId: TELEGRAM_CHAT_ID,
-      testEmails: sanitizeEmptyString(MAILCHIMP_TEST_EMAILS),
+      testEmails: sanitizeEmptyString(NEWSLETTER_TEST_EMAILS),
     });
   }
 

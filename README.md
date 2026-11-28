@@ -139,34 +139,33 @@ To use listmonk instead of Mailchimp, set `newsletter_provider` and replace the 
 
 ### Newsletter
 
-| Input                 | Required | Default     | Description                                                  |
-| --------------------- | -------- | ----------- | ------------------------------------------------------------ |
-| `newsletter_provider` |          | `mailchimp` | Provider used to create the draft: `mailchimp` or `listmonk` |
+| Input                    | Required | Default     | Description                                                                                               |
+| ------------------------ | -------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| `newsletter_provider`    |          | `mailchimp` | Provider used to create the draft: `mailchimp` or `listmonk`                                              |
+| `newsletter_test_emails` |          | —           | Comma-separated emails for test sends. If set, adds a [📧 Send Test Email] button to the Telegram message |
 
 ### Mailchimp
 
 Required when `newsletter_provider` is `mailchimp`.
 
-| Input                   | Required | Default       | Description                                                                                               |
-| ----------------------- | -------- | ------------- | --------------------------------------------------------------------------------------------------------- |
-| `mailchimp_api_key`     | ✅       | —             | Mailchimp API key                                                                                         |
-| `mailchimp_list_id`     | ✅       | —             | Mailchimp audience/list ID                                                                                |
-| `mailchimp_reply_to`    | ✅       | —             | Reply-to email address                                                                                    |
-| `mailchimp_from_name`   |          | `blog_author` | Sender display name. Defaults to `blog_author` if not set                                                 |
-| `mailchimp_test_emails` |          | —             | Comma-separated emails for test sends. If set, adds a [📧 Send Test Email] button to the Telegram message |
+| Input                 | Required | Default       | Description                                               |
+| --------------------- | -------- | ------------- | --------------------------------------------------------- |
+| `mailchimp_api_key`   | ✅       | —             | Mailchimp API key                                         |
+| `mailchimp_list_id`   | ✅       | —             | Mailchimp audience/list ID                                |
+| `mailchimp_reply_to`  | ✅       | —             | Reply-to email address                                    |
+| `mailchimp_from_name` |          | `blog_author` | Sender display name. Defaults to `blog_author` if not set |
 
 ### listmonk
 
 Required when `newsletter_provider` is `listmonk`.
 
-| Input                  | Required | Default | Description                                                                                               |
-| ---------------------- | -------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| `listmonk_url`         | ✅       | —       | Base URL of your listmonk instance (e.g. `https://listmonk.website.com`)                                  |
-| `listmonk_api_user`    | ✅       | —       | listmonk API user name (**Admin → Users**)                                                                |
-| `listmonk_api_token`   | ✅       | —       | Token of the listmonk API user                                                                            |
-| `listmonk_list_id`     | ✅       | —       | listmonk list ID                                                                                          |
-| `listmonk_reply_to`    | ✅       | —       | Reply-to email address                                                                                    |
-| `listmonk_test_emails` |          | —       | Comma-separated emails for test sends. If set, adds a [📧 Send Test Email] button to the Telegram message |
+| Input                | Required | Default | Description                                                              |
+| -------------------- | -------- | ------- | ------------------------------------------------------------------------ |
+| `listmonk_url`       | ✅       | —       | Base URL of your listmonk instance (e.g. `https://listmonk.website.com`) |
+| `listmonk_api_user`  | ✅       | —       | listmonk API user name (**Admin → Users**)                               |
+| `listmonk_api_token` | ✅       | —       | Token of the listmonk API user                                           |
+| `listmonk_list_id`   | ✅       | —       | listmonk list ID                                                         |
+| `listmonk_reply_to`  | ✅       | —       | Reply-to email address                                                   |
 
 ### Anthropic
 
